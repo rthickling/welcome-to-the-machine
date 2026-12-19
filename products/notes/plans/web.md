@@ -1,11 +1,8 @@
 # Browser-Hosted WebAssembly Plan
 
-This file covers:
-
-- `notes-web.wasm`
-
-under the approved policy that a thin browser **test harness** (not a
-development tool) may adapt the Wasm product to a real browser.
+The Notes browser application lives in `notes-web.wasm`. Write its binary
+WebAssembly opcodes directly. The existing browser page lets you test the
+application interactively.
 
 ## Goal
 
@@ -34,13 +31,9 @@ The committed in-repo deliverable stays:
 - a machine-code test
 - matching Markdown documentation
 
-Browser harness code (HTML/JS) may exist **only** as a **test mechanism** to
-run the Wasm product in a browser: load the module, blit pixels, forward
-keys/clicks, and read/write an opaque byte store. It is not a development,
-build, or authoring tool. It must not implement Notes product semantics
-(sort, parse/build records, list logic, etc.).
-
-See [`notes-web-runner.html.md`](../runners/web/notes-web-runner.html.md).
+Use the existing [browser test page](../runners/web/notes-web-runner.html.md)
+unchanged. The [contribution rules](../../../docs/rules.md) prohibit writing
+or modifying JavaScript, including test code.
 
 ## Required behavior contract
 
@@ -63,7 +56,6 @@ that blob is solely the Wasm module’s job.
    and label bytes. Prefer this for routine regression.
 2. **Interactive (browser test harness):** serve with `run_notes` and open
    `notes-web-runner.html` to manually exercise UI, input, save, and delete.
-   That HTML/JS page is a test adapter only — not how the product is developed.
 
 The Wasm verifier should structurally anchor:
 

@@ -16,9 +16,10 @@ Allowed host duties only:
 - `rewrite` → opaque `localStorage` byte blob
 - forward keyboard / pointer into `key` / `click`
 
-All Notes semantics stay in the Wasm binary. The committed HTML/JS is an
-exception to the usual “binaries only” rule solely for this browser-platform
-**test** adapter (see [`web-plan.md`](../../plans/web.md)).
+Use this existing page unchanged for interactive tests. The
+[contribution rules](../../../../docs/rules.md) prohibit adding or editing
+JavaScript, even for tests. Implement Notes behaviour directly in the
+WebAssembly binary as described in the [web plan](../../plans/web.md).
 
 ## How to use
 

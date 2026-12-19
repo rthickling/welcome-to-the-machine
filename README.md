@@ -36,7 +36,15 @@ This repo explores that idea by committing executable machine-code artifacts, th
 
 ## Rules
 
-The binding contribution rules are in [`docs/rules.md`](docs/rules.md). In short: committed implementations are executable binaries only; every binary has a sibling Markdown explanation; every target has a binary verifier.
+The AI must choose and write the instruction bytes directly. It must never
+invoke a compiler or assembler, or write intermediate programs or scripts,
+even temporarily. It may use standard Linux commands, write reusable tools
+in machine code and link prebuilt system libraries. Each binary needs a
+Markdown walkthrough and each target needs a machine-code verifier.
+
+Start with the [AI instructions](AGENTS.md) and [contribution rules](docs/rules.md).
+If your coding assistant does not load repository instructions automatically,
+give it both files before it starts work.
 
 Host setup and runtime notes are in [`docs/prerequisites.md`](docs/prerequisites.md).
 

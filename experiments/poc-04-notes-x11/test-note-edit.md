@@ -22,7 +22,7 @@ It does not open an X connection and does not depend on the current X session.
 
 ```bash
 cd experiments/poc-04-notes-x11
-./test-note-edit && echo PASS || echo FAIL
+./test-note-edit
 ```
 
 ## Why offset `0x784`?

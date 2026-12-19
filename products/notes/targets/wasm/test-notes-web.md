@@ -52,5 +52,5 @@ and `init`/`key`/`load`/`click` exports documented in
 
 - `./test-notes-web` exits `0` on the committed `notes-web.wasm`
 - corrupting any anchored range makes it exit `1`
-- `wasmtime compile notes-web.wasm` separately validates the module on hosts
-  with Wasmtime
+- `wasm-validate notes-web.wasm` from the `wabt` package checks the module's
+  format and types without compiling it

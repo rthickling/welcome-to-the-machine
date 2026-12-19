@@ -65,7 +65,8 @@ module.
 `test-notes-web` anchors magic, `notes.present`, the function table,
 `init`/`key`/`load` exports, and `"Note:"` / `"Words"` / `"Del"` data bytes
 (at current file offsets `0x83e` / `0x84a` / `0x856`).
-`wasmtime compile notes-web.wasm` validates the module.
+Run `wasm-validate notes-web.wasm` from this directory to check the full
+module's format and types without compiling it.
 
 The runnable [`notes-web.wasm`](notes-web.wasm) **is** the source. Patch font
 or code bytes in that file directly (e.g. font data at file offset `0x776`);

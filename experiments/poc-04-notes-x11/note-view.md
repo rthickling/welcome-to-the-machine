@@ -41,7 +41,7 @@ printf 'second entry\n'  | ../poc-03-notes-cli/note
 | Constant                        | Baked into  | Where to re-derive                  |
 | ------------------------------- | ----------- | ----------------------------------- |
 | Display socket `/tmp/.X11-unix/X1` | SOCKADDR   | `$DISPLAY`                          |
-| MIT-MAGIC-COOKIE-1 (16 bytes)   | setup req   | `xauth list | awk '/:1 /{print $3}'`|
+| MIT-MAGIC-COOKIE-1 (16 bytes)   | setup req   | Third field of `xauth list :1` for this protocol |
 | Root window `0x3fd` (parent)    | CW template | `xwininfo -root`                    |
 
 Every fresh X session invalidates these and the binary must be rebuilt. That

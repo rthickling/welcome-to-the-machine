@@ -1,7 +1,8 @@
 # Host Prerequisites
 
-The repo is intentionally light on dependencies, but a few non-base tools are
-needed to run every current target or inspect binaries comfortably.
+Choose the tools for the targets you want to inspect or run. Some packages
+also ship compilers or assemblers. The [contribution rules](rules.md) forbid
+using them, even for a temporary check.
 
 | Tool / Package | Purpose |
 | --- | --- |
@@ -11,26 +12,24 @@ needed to run every current target or inspect binaries comfortably.
 | `wget` | Downloads the Android command-line tools archive in the setup example below. |
 | `unzip` | Extracts the Android command-line tools archive in the setup example below. |
 | `qemu-user-static` | Runs committed non-x86 native targets in `experiments/poc-06-linux-arm64/`, `experiments/poc-07-riscv64/`, and `experiments/poc-09-android-elf/`. |
+| `wabt` | Provides `wasm-validate` to check WebAssembly binaries without compiling them. |
 | `wasmtime` | Runs the WebAssembly / WASI targets in `experiments/poc-05-wasm-wasi/`. |
 | `wine64` | Lets you directly execute Windows PE binaries on Linux. |
 | Android SDK / NDK binaries | Required for the APK packaging and emulator demo in `experiments/poc-10-android-apk/`. |
 
-For Ubuntu/Debian, the practical install set is:
+On Ubuntu or Debian, install the relevant packages with this command.
 
 ```bash
-sudo apt install binutils file xxd wget unzip qemu-user-static wine64
+sudo apt install binutils file xxd wget unzip qemu-user-static wabt wine64
 ```
 
-`wasmtime` is usually installed separately as a prebuilt binary runtime rather
-than from the base distro image. Under rule 2, it should be installed as an
-existing binary artifact, not via a temporary helper script written in the
-workflow.
+## WebAssembly
 
-One way to install it is:
+For WASI execution, unpack a prebuilt Wasmtime release for your host and
+put the `wasmtime` executable on your search path. For validation alone,
+use `wasm-validate` on the binary module.
 
-```bash
-curl https://wasmtime.dev/install.sh -sSf | bash
-```
+## Android
 
 For the Android APK work, the practical requirement is the official prebuilt
 Android SDK / NDK package set, installed under an SDK root such as
@@ -39,19 +38,18 @@ Android SDK / NDK package set, installed under an SDK root such as
 ```bash
 mkdir -p "$HOME/android-sdk/cmdline-tools"
 cd /tmp
-cmdline_tools_zip="commandlinetools-linux-14742923_latest.zip"
-wget "https://dl.google.com/android/repository/${cmdline_tools_zip}"
-unzip "$cmdline_tools_zip"
+wget https://dl.google.com/android/repository/commandlinetools-linux-14742923_latest.zip
+unzip commandlinetools-linux-14742923_latest.zip
 mv cmdline-tools "$HOME/android-sdk/cmdline-tools/latest"
-export ANDROID_SDK_ROOT="$HOME/android-sdk"
-export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$PATH"
 ```
 
-Then install the packages:
+Run the SDK manager from its installation directory to review the licences
+and install the packages.
 
 ```bash
-yes | sdkmanager --licenses
-sdkmanager "platform-tools" \
+cd "$HOME/android-sdk/cmdline-tools/latest/bin"
+./sdkmanager --licenses
+./sdkmanager "platform-tools" \
            "platforms;android-35" \
            "build-tools;35.0.0" \
            "emulator" \
@@ -60,8 +58,7 @@ sdkmanager "platform-tools" \
 ```
 
 Those provide `adb`, `aapt` / `aapt2`, `zipalign`, `apksigner`, the Android
-emulator and x86_64 system image, and NDK LLVM tools such as `llvm-objcopy` and
-target `clang`.
+emulator and x86_64 system image, and binary utilities such as `llvm-objcopy`.
 
 ## Target Runtime Notes
 
@@ -75,5 +72,5 @@ target `clang`.
 | Android APK experiments and product targets | Android SDK / NDK binaries above, plus either the Android emulator or a real `adb`-connected device. |
 | Apple runtime execution | Not yet demonstrated; current Apple verification is structural on Linux only. |
 
-No compiler, assembler, linker, or interpreter is required to use the committed
-artifacts in this repo.
+The committed binaries are ready to run on their respective targets.
+No compilation or assembly step is required.

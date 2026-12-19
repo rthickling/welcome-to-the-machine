@@ -186,8 +186,10 @@ proved.
 
 ## External binary tooling used
 
-Per repo rule 6, the APK was packaged and demonstrated using external prebuilt
-binary tools that are **not** committed:
+This list records how the original APK was packaged and demonstrated.
+The [current rules](../../docs/rules.md) prohibit invoking compiler drivers
+such as `clang`, even just to wrap machine code. For future changes, use
+binary packaging tools and a linker directly.
 
 - Android SDK `aapt2`
 - Android SDK `zipalign`

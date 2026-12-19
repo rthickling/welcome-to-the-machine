@@ -13,7 +13,7 @@ Exits `0` if the invariant holds, `1` otherwise.
 
 ```bash
 cd experiments/poc-04-notes-x11/
-./test-note-view && echo OK || echo FAIL
+./test-note-view
 ```
 
 It does **not** open an X11 connection — it only does three filesystem
