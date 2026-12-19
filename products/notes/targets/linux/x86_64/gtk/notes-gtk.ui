@@ -10,7 +10,8 @@
   Object ids consumed by the binary (via gtk_builder_get_object):
     win      : GtkWindow      top-level, "destroy" -> gtk_main_quit
     editor   : GtkTextView    left editor pane
-    list     : GtkListBox     right note list, "row-activated" -> load
+    list     : GtkListBox     right note list, selection or activation -> load
+    status   : GtkLabel       operation result or read-only reason
     savebtn  : GtkButton      "clicked" -> append editor text to notes.db
     delbtn   : GtkButton      "clicked" -> delete selected list row + rewrite notes.db
 -->
@@ -64,6 +65,13 @@
                 </child>
               </object>
             </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkLabel" id="status">
+            <property name="visible">True</property>
+            <property name="xalign">0</property>
+            <property name="label">Enter saves a new note. Shift+Enter starts a new line. Limit 64 bytes.</property>
           </object>
         </child>
         <child>

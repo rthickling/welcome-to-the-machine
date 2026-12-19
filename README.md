@@ -81,6 +81,13 @@ binary tests and Markdown explanations.
 | Tool | Purpose | Docs |
 | --- | --- | --- |
 | [`mkelf`](tools/mkelf/) | Small Linux x86_64 ELF wrapper used to turn raw code+data bytes into complete ELF executables. | [`tools/mkelf/mkelf.md`](tools/mkelf/mkelf.md) |
+| [`elfcheck`](tools/elf64/elfcheck) | Read-only layout checks for fixed-address Linux x86-64 ELF images. | [Offsets and exit codes](tools/elf64/elfcheck.md) |
+| [`binrun`](tools/elf64/binrun) | Run a native child with a timeout and compare its files against a fixture directory. | [Runner arguments](tools/elf64/binrun.md) |
+| [`mkdyn`](tools/elf64/mkdyn) | Package literal x86-64 code, passive data and an import list in a dynamically linked ELF. | [Binary input format](tools/elf64/mkdyn.md) |
+
+From `tools/elf64/`, run `./test-tools NEW` with an unused directory
+name to [verify all three tools](tools/elf64/test-tools.md). The native
+test leaves the fixtures in that directory for inspection.
 
 ## How to Use
 
