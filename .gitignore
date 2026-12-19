@@ -6,3 +6,5 @@ __pycache__/
 *.cwasm
 .history/
 .links2/
+notes.db
+products/notes/targets/linux/x86_64/gtk/notes.db
